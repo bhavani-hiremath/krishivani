@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiVani — Kalyana Karnataka Voice Agronomist</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    body{background:#f5f5f4;color:#1c1917;min-height:100vh;padding-bottom:40px}
+    header{background:#065f46;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+    .wrap{max-width:580px;margin:0 auto;padding:0 16px}
+    .hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+    .brand{display:flex;align-items:center;gap:8px;font-size:1.25rem;font-weight:800}
+    .sub{font-size:.75rem;color:#a7f3d0;margin-top:2px}
+    .wbadge{background:rgba(6,78,59,.85);border:1px solid rgba(52,211,153,.4);padding:6px 12px;border-radius:12px;text-align:right}
+    .wbadge small{display:block;font-size:.65rem;text-transform:uppercase;color:#a7f3d0}
+    .wbadge span{font-size:.78rem;font-weight:700}
+    main{margin-top:18px;display:flex;flex-direction:column;gap:16px}
+    .card{background:#fff;border:1px solid #e7e5e4;border-radius:22px;padding:22px 16px;box-shadow:0 1px 4px rgba(0,0,0,.04);text-align:center}
+    h2{font-size:1.12rem;font-weight:800}
+    .hint{font-size:.78rem;color:#78716c;margin-top:4px}
+    .row{display:flex;align-items:center;justify-content:center;gap:22px;margin:22px 0 18px}
+    .mbtn{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+    .mbtn input{display:none}
+    .micon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+    .micon.p{background:#fef3c7;border:2px solid #fcd34d}
+    .micon.v{background:#e0f2fe;border:2px solid #7dd3fc}
+    .mbtn span{font-size:.74rem;font-weight:700;color:#44403c}
+    .mic{width:96px;height:96px;border-radius:50%;border:none;background:#059669;color:#fff;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(5,150,105,.35)}
+    .mic .ic{font-size:2rem}
+    .mic .lb{font-size:.7rem;text-transform:uppercase;margin-top:3px}
+    .mic.on{background:#e11d48;animation:pulse 1.3s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(225,29,72,.55)}70%{box-shadow:0 0 0 18px rgba(225,29,72,0)}100%{box-shadow:0 0 0 0 rgba(225,29,72,0)}}
+    .mprev{display:none;align-items:center;justify-content:space-between;gap:10px;background:#f5f5f4;border:1px solid #e7e5e4;border-radius:14px;padding:10px;margin-bottom:14px;text-align:left}
+    .mprev.show{display:flex}
+    .mprev img,.mprev video{width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid #ccc}
+    .hidden{display:none!important}
+    .tbox{background:#f5f5f4;border:1px solid #e7e5e4;border-radius:16px;padding:12px 14px;text-align:left}
+    .thdr{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:700;text-transform:uppercase;color:#78716c;margin-bottom:6px}
+    #statusBadge{color:#047857}
+    .irow{display:flex;gap:8px;align-items:stretch}
+    #transcriptInput{flex:1;border:1px solid #d6d3d1;background:#fff;border-radius:12px;padding:10px 12px;font-size:.9rem;font-weight:500;color:#1c1917;resize:none;min-height:56px;line-height:1.4}
+    #transcriptInput:focus{outline:2px solid #059669;border-color:transparent}
+    .sbtn{background:#047857;color:#fff;border:none;border-radius:12px;padding:0 18px;font-size:.88rem;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+    .sbtn:hover{background:#065f46}
+    #resultSection{display:none;flex-direction:column;gap:12px}
+    #resultSection.show{display:flex}
+    .sbanner{background:#064e3b;color:#fff;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .sbanner small{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;color:#6ee7b7;margin-bottom:4px}
+    .sbanner p{font-size:.92rem;line-height:1.5}
+    .rbtn{background:#047857;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:500px){.grid{grid-template-columns:1fr}}
+    .acard{background:#fff;border-radius:18px;padding:16px;border:2px solid}
+    .acard.w{border-color:#bae6fd}.acard.f{border-color:#fde68a}
+    .acard .tag{font-size:.72rem;font-weight:800;text-transform:uppercase}
+    .acard.w .tag{color:#0369a1}.acard.f .tag{color:#b45309}
+    .acard h3{font-size:1.05rem;font-weight:800;margin:8px 0 4px}
+    .acard p{font-size:.78rem;color:#44403c;line-height:1.45}
+    .cbar{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:12px;font-size:.75rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .chip{background:#f5f5f4;border:1px solid #e7e5e4;padding:3px 10px;border-radius:999px;font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hdr">
+      <div><div class="brand"><span>🌾</span> KrishiVani</div><div class="sub">Kalyana Karnataka Voice Agronomist</div></div>
+      <div class="wbadge"><small>Kalaburagi Live</small><span id="weatherText">31°C • Semi-Arid KK</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>ಮೈಕ್ ಒತ್ತಿ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ • Speak in Kannada</h2>
+      <p class="hint">Attach Leaf Photo or Field Video, tap SPEAK, then press SEND</p>
+
+      <div class="row">
+        <label class="mbtn">
+          <input type="file" id="imageInput" accept="image/*" onchange="handleMedia(event,'image')" />
+          <div class="micon p">📷</div><span>Leaf/Soil Photo</span>
+        </label>
+        <button id="micBtn" class="mic" onclick="toggleMic()">
+          <span class="ic">🎙️</span><span id="micLabel" class="lb">Speak</span>
+        </button>
+        <label class="mbtn">
+          <input type="file" id="videoInput" accept="video/*" onchange="handleMedia(event,'video')" />
+          <div class="micon v">🎥</div><span>Field Video</span>
+        </label>
+      </div>
+
+      <div id="mediaPreviewBox" class="mprev">
+        <div style="display:flex;align-items:center;gap:10px;overflow:hidden">
+          <img id="previewImg" class="hidden" alt="Preview" />
+          <video id="previewVid" class="hidden" muted></video>
+          <div>
+            <div id="mediaTitle" style="font-size:.78rem;font-weight:700">Field media attached</div>
+            <div id="mediaAnalysisTag" style="font-size:.72rem;color:#047857;font-weight:600">Analyzing...</div>
+          </div>
+        </div>
+        <button onclick="clearMedia()" style="border:none;background:none;color:#e11d48;font-weight:800;cursor:pointer;font-size:1rem">✕</button>
+      </div>
+
+      <div class="tbox">
+        <div class="thdr">
+          <span>Spoken Kannada Text (Review & Press Send)</span>
+          <span id="statusBadge">Ready</span>
+        </div>
+        <div class="irow">
+          <textarea id="transcriptInput" rows="2" placeholder="ಮೈಕ್ ಒತ್ತಿ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ, ನಂತರ SEND ಒತ್ತಿ..."></textarea>
+          <button class="sbtn" onclick="submitQuery()"><span style="font-size:1.1rem">➤</span><span>SEND</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection">
+      <div class="sbanner">
+        <div><small>🔊 KrishiVani Spoken Kannada Advice</small><p id="spokenResponseText"></p></div>
+        <button class="rbtn" onclick="replayVoice()">🔁 Replay</button>
+      </div>
+      <div class="grid">
+        <div class="acard w"><div class="tag">💧 Water / Irrigation Plan</div><h3 id="waterHeadline"></h3><p id="waterDetail"></p></div>
+        <div class="acard f"><div class="tag">🌱 Fertilizer & Crop Care</div><h3 id="fertHeadline"></h3><p id="fertDetail"></p></div>
+      </div>
+      <div class="cbar"><strong>Detected Intent:</strong><span id="contextChips" style="display:flex;flex-wrap:wrap;gap:6px"></span></div>
+    </section>
+  </main>
+
+  <canvas id="analysisCanvas" width="100" height="100" style="display:none"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
